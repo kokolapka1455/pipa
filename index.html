@@ -5,14 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Нам полгода</title>
 <style>
-body{margin:0;background:linear-gradient(160deg,#14081f,#2a1038);color:#f5e9ff;font-family:Georgia,serif;text-align:center;padding:24px}
+body{margin:0;background:linear-gradient(160deg,#14081f,#2a1038);color:#f5e9ff;font-family:Georgia,serif;text-align:center;padding:24px;min-height:100vh}
 h1{font-size:2rem;margin-top:40px}
 .timer{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0}
 .box{background:#ffffff14;border-radius:16px;padding:14px 18px;min-width:64px}
 .box b{display:block;font-size:1.8rem}
 .msg{max-width:520px;margin:32px auto;line-height:1.7;font-size:1.1rem}
-.songs{max-width:420px;margin:32px auto;text-align:left}
-.songs div{background:#ffffff14;border-radius:12px;padding:12px 16px;margin:8px 0}
+.songs{max-width:420px;margin:24px auto 48px;text-align:left}
+.songs a{display:flex;flex-direction:column;position:relative;background:#ffffff14;border-radius:14px;padding:14px 48px 14px 16px;margin:10px 0;color:#f5e9ff;text-decoration:none}
+.songs a span{font-size:1.05rem}
+.songs a small{opacity:.65;margin-top:2px}
+.songs a i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;color:#ff8fd0}
 </style>
 </head>
 <body>
@@ -27,13 +30,7 @@ h1{font-size:2rem;margin-top:40px}
 Мы вместе уже полгода. Я хочу сказать тебе спасибо за все эти прекрасные дни, проведённые со мной. Ты для меня сделала очень много всего, и я безумно тебе благодарен. Спасибо тебе за всё, котик. Я тебя очень сильно люблю.
 </div>
 <h2>Твои песни</h2>
-<div class="songs">
-<div>СПАК: «Я забыл цвет твоих глаз»</div>
-<div>Кишлак: добавим твою любимую</div>
-<div>Щенки: добавим твою любимую</div>
-<div>Нервы: добавим твою любимую</div>
-<div>Вектор А: добавим твою любимую</div>
-</div>
+<div class="songs" id="songs"></div>
 <script>
 const start=new Date('2026-07-20T22:00:00+03:00');
 function tick(){
@@ -44,6 +41,16 @@ document.getElementById('m').textContent=Math.floor(t%3600/60);
 document.getElementById('s').textContent=t%60;
 }
 tick();setInterval(tick,1000);
+const songs=[
+['Щенки','День отца'],
+['СПАК (Саша Чацкий)','Я забыл цвет твоих глаз'],
+['Ружьё Курта','Мало-помалу'],
+['Тбили','2 Катя'],
+['Вектор А','Снова']
+];
+document.getElementById('songs').innerHTML=songs.map(function(s){
+return `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s[0]+' '+s[1])}" target="_blank"><span>${s[1]}</span><small>${s[0]}</small><i>▶</i></a>`;
+}).join('');
 </script>
 </body>
 </html>
